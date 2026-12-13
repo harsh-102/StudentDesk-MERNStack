@@ -15,8 +15,10 @@ Students can submit categorized issues and track live progress; IT Administrator
 3. [Application Architecture](#application-architecture)
 4. [Setup and Installation Instructions](#setup-and-installation-instructions)
 5. [Instructions to Run the Application](#instructions-to-run-the-application)
-6. [Screenshots / Demonstration](#screenshots--demonstration)
-7. [AI Development Experience (Code0 VS Code Extension)](#ai-development-experience-code0-vs-code-extension)
+6. [Deployment](#deployment)
+7. [Screenshots / Demonstration](#screenshots--demonstration)
+8. [AI Development Experience (Code0 VS Code Extension)](#ai-development-experience-code0-vs-code-extension)
+9. [Current Limitations](#current-limitations)
 
 ---
 
@@ -231,6 +233,23 @@ You can log in manually or use the one-click **Role Demo Login** buttons on `/lo
 
 ---
 
+## Deployment
+
+StudentDesk is deployed using a split cloud architecture with **Vercel** for the React + Vite frontend, **Render** for the Express/Node.js backend API, and **MongoDB Atlas** for the managed database.
+
+- **Live Frontend (Vercel):** [https://student-desk-one.vercel.app](https://student-desk-one.vercel.app)
+
+### Frontend on Vercel (`frontend/`)
+- Configured with **Root Directory** set to `frontend`, **Build Command** `npm run build`, and **Output Directory** `dist`.
+- Connects to the Render backend via the `VITE_API_URL` environment variable (resolved in `frontend/src/api/client.js`).
+- Includes `frontend/vercel.json` rewrite rules (`/(.*) -> /index.html`) to support client-side React Router routes (`/login`, `/register`, `/dashboard`, `/tickets/:id`) on direct page loads and refreshes.
+
+### Backend on Render (`backend/`)
+- Configured as a **Web Service** with **Root Directory** set to `backend`, **Build Command** `npm install`, and **Start Command** `npm start`.
+- Connected to **MongoDB Atlas** via `MONGO_URI`, with `JWT_SECRET`, `JWT_EXPIRES_IN`, and `CLIENT_URL` configured in Render's Environment variables so CORS allows requests from `https://student-desk-one.vercel.app`.
+
+---
+
 ## Screenshots / Demonstration
 
 - Home Page & Interactive Ticket #HD1024 Walkthrough
@@ -268,3 +287,13 @@ Throughout building **StudentDesk**, the **Code0 VS Code Extension** served as a
    - Also used Code0 to troubleshoot a MongoDB Atlas `bad auth : Authentication failed` startup error, adding placeholder credential detection and automatic `studentdesk` `dbName` fallback logic in `backend/src/config/db.js`.
 5. **End-to-End API Workflow Verification & Production Build Checks**
    - Used Code0 to write and run an automated verification script against an isolated MongoDB instance covering registration, role logins, ticket creation (`#HD1025`), forbidden student assignment checks (`403`), admin assignment, internal notes vs. student visibility, info requests, resolution, reopening, closing, and full `TicketActivity` timeline assertions, alongside verifying the Vite production build (`npm run build`).
+
+---
+
+## Current Limitations
+
+- **Single-Organization (Single-Campus) Architecture:** Right now, StudentDesk is built as a single-organization (single-campus) application. All `admin` users share visibility across all tickets, users, and statistics in the same database rather than being isolated by organization/tenant. Supporting multiple independent colleges on one shared deployment would require adding an `organizations` collection, indexing `organizationId` across `users`, `tickets`, `categories`, `comments`, `ticket_activities`, and `counters`, and scoping all API queries by `req.user.organizationId`.
+- **Ephemeral Attachment Storage on Free Hosting:** Ticket attachments are stored on local disk via `multer` under `backend/uploads/`. On ephemeral cloud containers such as Render's free tier, uploaded files are reset whenever the service restarts or redeploys; persistent cloud object storage (e.g., AWS S3 or Cloudinary) would be needed for long-term attachment retention.
+- **Render Free-Tier Cold Starts:** When hosted on Render's free plan, the backend service spins down after 15 minutes of inactivity, causing the first API request after idle periods to take ~30–50 seconds while the instance wakes up.
+- **No Real-Time Push or Email Notifications:** Ticket status updates, assignments, and comments rely on refreshing or navigating views rather than live WebSocket/SSE push updates or outbound email/SMS alerts.
+- **Admin-Only Provisioning for Staff Accounts:** Public self-registration (`/register`) only creates `user` (Student) accounts for security; creating additional `admin` or `agent` accounts requires logging in as an existing Admin or seeding the database.
