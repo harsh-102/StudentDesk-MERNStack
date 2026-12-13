@@ -1,0 +1,53 @@
+# Confidential environment & secret files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.*.local
+!.env.example
+*.pem
+*.key
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Frontend production builds & Vite cache
+dist/
+**/dist/
+build/
+.vite/
+*.local
+
+# Uploaded user files (keep directory placeholder)
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Logs & runtime files
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage & test artifacts
+coverage/
+.nyc_output/
+.eslintcache
+
+# macOS / Windows / IDE files
+.DS_Store
+AppleDouble
+.LSOverride
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
