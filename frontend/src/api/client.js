@@ -1,4 +1,13 @@
-const API_BASE = '/api';
+const API_ORIGIN = import.meta.env.VITE_API_URL
+  ? import.meta.env.VITE_API_URL.replace(/\/+$/, '')
+  : '';
+const API_BASE = `${API_ORIGIN}/api`;
+
+export const resolveAssetUrl = (url) => {
+  if (!url) return '';
+  if (url.startsWith('/uploads')) return `${API_ORIGIN}${url}`;
+  return url;
+};
 
 class ApiError extends Error {
   constructor(message, status, data) {

@@ -19,7 +19,7 @@ import {
 } from 'lucide-react';
 import DashboardLayout from '../components/DashboardLayout';
 import { StatusBadge, PriorityBadge, OverdueBadge } from '../components/StatusBadge';
-import { apiRequest } from '../api/client';
+import { apiRequest, resolveAssetUrl } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { formatDateTime, formatFileSize, isTicketOverdue } from '../utils/formatters';
 
@@ -279,7 +279,7 @@ export default function TicketDetailPage() {
                   {ticket.attachments.map((att) => (
                     <a
                       key={att._id || att.filename}
-                      href={att.url}
+                      href={resolveAssetUrl(att.url)}
                       target="_blank"
                       rel="noreferrer"
                       className="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-blue-300 bg-slate-50 text-xs"
