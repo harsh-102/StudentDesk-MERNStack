@@ -213,6 +213,21 @@ You can log in manually or use the one-click **Role Demo Login** buttons on `/lo
 - Admin Command Center (Analytics, SLA Overdue Alerts & Assignment)
 - Support Agent Workbench & Ticket Activity Timeline
 -->
+- Home Page & Interactive Ticket #HD1024 Walkthrough
+  
+  <img width="1080" height="855" alt="download" src="https://github.com/user-attachments/assets/3689c42b-1bcc-4c27-b6cd-e983e6dd2a96" />
+
+- Student Dashboard & Raise Ticket Modal
+
+<img width="1278" height="711" alt="Screenshot 2026-12-13 at 8 52 37 PM" src="https://github.com/user-attachments/assets/ecda1ce8-73a6-4192-a9dc-a774b330e18a" />
+
+- Admin Command Center (Analytics, SLA Overdue Alerts & Assignment)
+
+<img width="1268" height="683" alt="Screenshot 2026-12-13 at 8 50 06 PM" src="https://github.com/user-attachments/assets/12bbc648-1ca9-487c-9f1b-f5a52141dc07" />
+
+- Support Agent Workbench & Ticket Activity Timeline
+  
+<img width="1275" height="712" alt="Screenshot 2026-12-13 at 9 01 49 PM" src="https://github.com/user-attachments/assets/50e4af7b-52c9-44f9-9db5-cc8f972ec270" />
 
 ---
 
