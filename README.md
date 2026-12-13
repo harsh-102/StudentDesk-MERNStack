@@ -205,8 +205,6 @@ You can log in manually or use the one-click **Role Demo Login** buttons on `/lo
 
 ## Screenshots / Demonstration
 
-> *Screenshots and demonstration media will be added here manually before final submission.*
-
 <!-- Add screenshots here, for example:
 - Home Page & Interactive Ticket #HD1024 Walkthrough
 - Student Dashboard & Raise Ticket Modal
