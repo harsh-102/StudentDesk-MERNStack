@@ -23,6 +23,7 @@ Students can submit categorized issues and track live progress; IT Administrator
 ## Features and Functionality
 
 ### 1. Public Landing & Authentication Portal
+
 - **Campus IT Landing Page** with top navigation bar and smooth-scrolling sections: **Platform**, **Solutions**, **Customers**, **Resources**, and **Company**, plus a Header and Footer.
 - **Interactive Ticket `#HD1024` Scenario Preview** demonstrating the 4-step campus Wi-Fi resolution lifecycle right on the home page.
 - **Sign In / Register & Login Pages** with JWT authentication, student account registration, and one-click demo role login options.
@@ -30,6 +31,7 @@ Students can submit categorized issues and track live progress; IT Administrator
 ### 2. Role-Based Capabilities
 
 #### User (Student / Reporter)
+
 - Register and log in securely with university credentials.
 - Create new support tickets with IT category, urgency/priority, campus location, device/OS details, and up to 5 file attachments (screenshots, logs, PDFs).
 - View submitted tickets, filter by status or search query, and track the assigned support specialist.
@@ -37,6 +39,7 @@ Students can submit categorized issues and track live progress; IT Administrator
 - Confirm resolution to **Close** a resolved ticket, or **Reopen** it if the issue persists.
 
 #### Admin (IT Support Manager)
+
 - View all tickets across the organization in one command center.
 - Monitor key operational metrics: total tickets, unresolved queue, overdue SLA alerts, unassigned tickets, mean resolution time, resolution rate, category distribution, and agent workload.
 - Assign tickets to Support Agents (`Network Engineer`, `LMS & Portal Developer`, `IT Technician`) and reassign tickets when needed.
@@ -44,6 +47,7 @@ Students can submit categorized issues and track live progress; IT Administrator
 - Manage users and support agents (create new agents/admins/users, activate or deactivate accounts).
 
 #### Support Agent (Resolver)
+
 - View tickets assigned specifically to them, separated across active work and resolved ticket history.
 - Inspect complete descriptions, campus locations, device info, and uploaded attachments.
 - Update ticket status (`In Progress`, `Awaiting Info`, `Resolved`) and attach a resolution summary.
@@ -51,6 +55,7 @@ Students can submit categorized issues and track live progress; IT Administrator
 - Record **Internal Troubleshooting Notes** visible only to IT staff (`admin` and `agent`).
 
 ### 3. Ticket Activity Timeline & SLA Engine
+
 - Every ticket maintains an immutable audit trail (`ticket_activities` collection) recording key events such as:
   - `Ticket created by Student A.`
   - `Assigned to Rahul (Network Engineer) by Admin.`
@@ -65,6 +70,7 @@ Students can submit categorized issues and track live progress; IT Administrator
 ## Technologies Used
 
 ### Frontend
+
 - **React 19** (`react`, `react-dom`)
 - **Vite 6** (`vite`, `@vitejs/plugin-react`)
 - **Tailwind CSS v4** (`tailwindcss`, `@tailwindcss/vite`)
@@ -72,6 +78,7 @@ Students can submit categorized issues and track live progress; IT Administrator
 - **Lucide React** (`lucide-react`) for UI iconography
 
 ### Backend & Database
+
 - **Node.js** & **Express 4** (`express`)
 - **MongoDB** & **Mongoose 8** (`mongoose`)
 - **Authentication & Security**: `jsonwebtoken` (JWT), `bcryptjs`, `helmet`, `cors`
@@ -113,7 +120,9 @@ StudentDesk/
 ```
 
 ### MongoDB Collections Summary
+
 See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) for the complete schema and index design:
+
 1. **`users`** — Accounts, bcrypt hashes, roles (`user`, `admin`, `agent`), specializations, active flags.
 2. **`categories`** — Campus IT categories (`Network`, `College Email`, `Computer Labs`, `LMS`, `Student Portal`, `Printers & Equipment`) and SLA defaults.
 3. **`tickets`** — Ticket metadata, reporter/agent references, SLA `dueAt`, attachments, and resolution details.
@@ -126,28 +135,36 @@ See [DATABASE_DESIGN.md](DATABASE_DESIGN.md) for the complete schema and index d
 ## Setup and Installation Instructions
 
 ### Prerequisites
+
 - **Node.js** (v18+ recommended; tested on Node v25.8.1)
 - **npm** (v9+ recommended)
 - **MongoDB** (MongoDB Atlas cluster URI or local `mongod` instance)
 
 ### 1. Clone or Open the Repository
+
 ```bash
 cd StudentDesk
 ```
 
 ### 2. Install Dependencies
+
 Install packages for both the backend and frontend:
+
 ```bash
 cd backend && npm install
 cd ../frontend && npm install
 ```
 
 ### 3. Configure Environment Variables
+
 Create `backend/.env` from `backend/.env.example`:
+
 ```bash
 cp backend/.env.example backend/.env
 ```
+
 Edit `backend/.env` and set your MongoDB connection string and JWT secret:
+
 ```env
 PORT=5001
 MONGO_URI=mongodb+srv://<your_db_username>:<your_db_password>@<your_cluster>.mongodb.net/studentdesk?retryWrites=true&w=majority
@@ -155,6 +172,7 @@ JWT_SECRET=replace_with_a_long_random_secret
 JWT_EXPIRES_IN=7d
 CLIENT_URL=http://localhost:5173
 ```
+
 > **Note:** Ensure your MongoDB Atlas **Database Access** credentials are valid and your IP address is allowed in **Network Access**. When the server starts against an empty `studentdesk` database, it automatically seeds the initial collections, demo accounts, and Ticket `#HD1024`.
 
 ---
@@ -162,44 +180,54 @@ CLIENT_URL=http://localhost:5173
 ## Instructions to Run the Application
 
 ### 1. Start the Backend Server
+
 From the `backend/` directory (or using the root script `npm run dev:backend`):
+
 ```bash
 cd backend
 npm run dev
 ```
+
 The API runs at `http://localhost:5001` (health check: `GET http://localhost:5001/api/health`).
 
-*(Optional)* To reset and re-seed the database manually at any time:
+_(Optional)_ To reset and re-seed the database manually at any time:
+
 ```bash
 cd backend
 npm run seed
 ```
 
 ### 2. Start the Frontend (React + Vite)
+
 In a second terminal, from the `frontend/` directory (or using `npm run dev:frontend` at the root):
+
 ```bash
 cd frontend
 npm run dev
 ```
+
 Open **`http://localhost:5173`** in your browser.
 
 ### 3. Production Frontend Build
+
 To verify or generate the production bundle:
+
 ```bash
 cd frontend
 npm run build
 ```
 
 ### 4. Demo Accounts & Scenario Walkthrough (`#HD1024`)
+
 You can log in manually or use the one-click **Role Demo Login** buttons on `/login`:
 
-| Role | Name | Email | Password |
-| --- | --- | --- | --- |
-| User (Student) | Student A | `student.a@university.edu` | `Student@123` |
-| Admin | Admin | `admin@university.edu` | `Admin@123` |
-| Support Agent | Rahul (`Network Engineer`) | `rahul.net@university.edu` | `Agent@123` |
-| Support Agent | Priya Nair (`LMS & Portal Developer`) | `priya.lms@university.edu` | `Agent@123` |
-| Support Agent | Vikram Patel (`IT Technician`) | `vikram.it@university.edu` | `Agent@123` |
+| Role           | Name                                  | Email                      | Password      |
+| -------------- | ------------------------------------- | -------------------------- | ------------- |
+| User (Student) | Student A                             | `student.a@university.edu` | `Student@123` |
+| Admin          | Admin                                 | `admin@university.edu`     | `Admin@123`   |
+| Support Agent  | Rahul (`Network Engineer`)            | `rahul.net@university.edu` | `Agent@123`   |
+| Support Agent  | Priya Nair (`LMS & Portal Developer`) | `priya.lms@university.edu` | `Agent@123`   |
+| Support Agent  | Vikram Patel (`IT Technician`)        | `vikram.it@university.edu` | `Agent@123`   |
 
 ---
 
@@ -225,6 +253,22 @@ You can log in manually or use the one-click **Role Demo Login** buttons on `/lo
 
 - Support Agent Workbench & Ticket Activity Timeline
   
+<img width="1275" height="712" alt="Screenshot 2026-12-13 at 9 01 49 PM" src="https://github.com/user-attachments/assets/50e4af7b-52c9-44f9-9db5-cc8f972ec270" />
+
+- Home Page & Interactive Ticket #HD1024 Walkthrough
+
+  <img width="1080" height="855" alt="download" src="https://github.com/user-attachments/assets/3689c42b-1bcc-4c27-b6cd-e983e6dd2a96" />
+
+- Student Dashboard & Raise Ticket Modal
+
+<img width="1278" height="711" alt="Screenshot 2026-12-13 at 8 52 37 PM" src="https://github.com/user-attachments/assets/ecda1ce8-73a6-4192-a9dc-a774b330e18a" />
+
+- Admin Command Center (Analytics, SLA Overdue Alerts & Assignment)
+
+<img width="1268" height="683" alt="Screenshot 2026-12-13 at 8 50 06 PM" src="https://github.com/user-attachments/assets/12bbc648-1ca9-487c-9f1b-f5a52141dc07" />
+
+- Support Agent Workbench & Ticket Activity Timeline
+
 <img width="1275" height="712" alt="Screenshot 2026-12-13 at 9 01 49 PM" src="https://github.com/user-attachments/assets/50e4af7b-52c9-44f9-9db5-cc8f972ec270" />
 
 ---
